@@ -1,11 +1,4 @@
-<p align="center">
-  <!-- New icon coming soon -->
-  <!-- <img src="assets/stasis.png" alt="Stasis Logo" width="200"/> -->
-</p>
-
-> [!NOTE]
-> I no longer use Arch Linux and can’t actively maintain this package.
-> If you’d like to take over `stasis` and `stasis-git`, please let me know and I’ll transfer ownership.
+> [!NOTE] I no longer use Arch Linux and can’t actively maintain this package. If you’d like to take over `stasis` and `stasis-git`, please let me know and I’ll transfer ownership.
 
 > [!WARNING]
 >
@@ -20,43 +13,13 @@
 >   - It can be safely removed from your system
 >   - New installs will **no longer install or depend on media-bridge**
 >
-> While this is a major internal change, **most users should not experience breaking behavior**.
-> Please report any issues — especially around edge-case configurations — as the new engine settles.
+> While this is a major internal change, **most users should not experience breaking behavior**. Please report any issues — especially around edge-case configurations — as the new engine settles.
 
-<h1 align="center">Stasis</h1>
+------------------------------------------------------------------------
 
-<p align="center">
-  <strong>A modern Wayland idle manager that knows when to step back.</strong>
-</p>
+# Features
 
-<p align="center">
-  Keep your session in perfect balance—automatically preventing idle when it matters, allowing it when it doesn't.
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/github/last-commit/saltnpepper97/stasis?style=for-the-badge&color=%2328A745" alt="GitHub last commit"/>
-  <img src="https://img.shields.io/aur/version/stasis?style=for-the-badge" alt="AUR version">
-  <img src="https://img.shields.io/badge/License-MIT-E5534B?style=for-the-badge" alt="MIT License"/>
-  <img src="https://img.shields.io/badge/Wayland-00BFFF?style=for-the-badge&logo=wayland&logoColor=white" alt="Wayland"/>
-  <img src="https://img.shields.io/badge/Rust-1.89+-orange?style=for-the-badge&logo=rust&logoColor=white" alt="Rust"/>
-</p>
-
-<p align="center">
-  <a href="#features">Features</a> •
-  <a href="#installation">Installation</a> •
-  <a href="#quick-start">Quick Start</a> •
-  <a href="#architecture">Architecture</a> •
-  <a href="#cli-usage">CLI Usage</a> •
-  <a href="#compositor-support">Compositor Support</a> •
-  <a href="#contributing">Contributing</a>
-</p>
-
----
-
-## Features
-
-Stasis is not a simple timer-based screen locker.  
-It is a **context-aware, event-driven idle manager** built around explicit state and decisions.
+Stasis is not a simple timer-based screen locker.It is a **context-aware, event-driven idle manager** built around explicit state and decisions.
 
 - 🧠 Smart idle detection with sequential, configurable timeouts
 - 🎵 Media-aware idle handling
@@ -83,25 +46,27 @@ It is a **context-aware, event-driven idle manager** built around explicit state
 - 📜 Structured logging
   - Powered by [eventline](https://github.com/saltnpepper97/eventline) for journaling and traceable logs
 
----
+------------------------------------------------------------------------
 
-## Architecture
+# Architecture
 
 Stasis is built around a deterministic, event-driven state machine.
 
 There are no hidden timers, background polling loops, or implicit behavior.
 
-    External signals
-      ↓
-    Event (pure data)
-      ↓
-    Manager (decision logic)
-      ↓
-    State (authoritative)
-      ↓
-    Actions (declarative)
-      ↓
-    Services (side effects)
+```
+External signals
+  ↓
+Event (pure data)
+  ↓
+Manager (decision logic)
+  ↓
+State (authoritative)
+  ↓
+Actions (declarative)
+  ↓
+Services (side effects)
+```
 
 Design principles:
 
@@ -111,22 +76,27 @@ Design principles:
 - Side effects are isolated
 - Data flows strictly forward
 
----
+------------------------------------------------------------------------
 
-## Installation
+# Installation
 
-### Arch Linux (AUR)
+## Arch Linux (AUR)
 
-    yay -S stasis
-    yay -S stasis-git
+```
+yay -S stasis
+yay -S stasis-git
+```
 
-### Nix / NixOS (Flakes)
+## Nix / NixOS (Flakes)
 
-    nix build 'github:saltnpepper97/stasis#stasis'
+```
+nix build 'github:saltnpepper97/stasis#stasis'
+```
 
-### From Source
+## From Source
 
 Dependencies:
+
 - rust / cargo
 - wayland (for native input detection)
 - dbus (optional, for lid events and suspend/resume handling)
@@ -135,52 +105,58 @@ Dependencies:
 
 Build & install:
 
-    git clone https://github.com/saltnpepper97/stasis
-    cd stasis
-    cargo build --release --locked
-    sudo install -Dm755 target/release/stasis /usr/local/bin/stasis
+```
+git clone https://github.com/saltnpepper97/stasis
+cd stasis
+cargo build --release --locked
+sudo install -Dm755 target/release/stasis /usr/local/bin/stasis
+```
 
----
+------------------------------------------------------------------------
 
-## Quick Start
+# Quick Start
 
 Start the daemon:
 
-    stasis
+```
+stasis
+```
 
-Full quick start guide, configuration examples, and documentation:  
-https://saltnpepper97.github.io/stasis-site/
+Full quick start guide, configuration examples, and documentation:https://saltnpepper97.github.io/stasis-site/
 
----
+------------------------------------------------------------------------
 
-## CLI Usage
+# CLI Usage
 
-    stasis info [--json]
-    stasis pause [for <duration> | until <time>]
-    stasis resume
-    stasis toggle-inhibit
-    stasis trigger <step|all>
-    stasis list actions
-    stasis list profiles
-    stasis profile <name|none>
-    stasis reload
-    stasis stop
+```
+stasis info [--json]
+stasis pause [for <duration> | until <time>]
+stasis resume
+stasis toggle-inhibit
+stasis trigger <step|all>
+stasis list actions
+stasis list profiles
+stasis profile <name|none>
+stasis reload
+stasis stop
+```
 
----
+------------------------------------------------------------------------
 
-## Compositor Support
+# Compositor Support
 
 Stasis integrates with each compositor’s available IPC and standard Wayland protocols.
 
-| Compositor | Support Status | Notes |
-|-----------|----------------|-------|
-| **Niri** | ✅ Full Support | Tested and working perfectly |
-| **Hyprland** | ✅ Full Support | Native IPC integration |
-| **labwc** | ⚠️ Limited | Process-based fallback |
-| **River** | ⚠️ Limited | Process-based fallback |
-| **Your Favorite** | 🤝 PRs Welcome | Help us expand support |
+| Compositor        | Support Status | Notes                        |
+| ----------------- | -------------- | ---------------------------- |
+| **Niri**          | ✅ Full Support | Tested and working perfectly |
+| **Hyprland**      | ✅ Full Support | Native IPC integration       |
+| **labwc**         | ⚠️ Limited     | Process-based fallback       |
+| **River**         | ⚠️ Limited     | Process-based fallback       |
+| **Your Favorite** | 🤝 PRs Welcome  | Help us expand support       |
 
-### River & labwc Notes
+
+## River & labwc Notes
 
 These compositors have IPC limitations that affect window enumeration.
 
@@ -188,20 +164,21 @@ These compositors have IPC limitations that affect window enumeration.
 - Regex patterns may need adjustment
 - Enable verbose logging to inspect detected applications
 
----
+------------------------------------------------------------------------
 
-## Contributing
+# Contributing
 
 Thank you for helping improve Stasis!
 
 Guidelines:
-1. Bug reports and feature requests must start as issues
-2. Packaging and compositor support PRs are welcome directly
-3. Other changes should be discussed before submission
 
----
+1.  Bug reports and feature requests must start as issues
+2.  Packaging and compositor support PRs are welcome directly
+3.  Other changes should be discussed before submission
 
-## ❤️ Support Development
+------------------------------------------------------------------------
+
+# ❤️ Support Development
 
 If you find this project useful, consider sponsoring its development.
 
@@ -209,15 +186,10 @@ GitHub Sponsors helps ensure continued maintenance, faster bug fixes, and long-t
 
 ➡ https://github.com/sponsors/saltnpepper97
 
----
+------------------------------------------------------------------------
 
-## License
+# License
 
 Released under the MIT License.
 
----
-
-<p align="center">
-  <sub>Built with ❤️ for the Wayland community</sub><br>
-  <sub><i>Keeping your session in perfect balance between active and idle</i></sub>
-</p>
+------------------------------------------------------------------------
